@@ -1,0 +1,61 @@
+app:
+  name: user-service
+  environment: development
+  debug: true
+  version: 1.0.0
+
+server:
+  host: 0.0.0.0
+  port: 8081
+  read_timeout: 30s
+  write_timeout: 30s
+  shutdown_timeout: 10s
+
+database:
+  host: localhost
+  port: 5432
+  user: ecommerce
+  password: ecommerce_secret
+  database: ecommerce_events
+  ssl_mode: disable
+  max_open_conns: 25
+  max_idle_conns: 5
+  conn_max_lifetime: 5m
+
+mongodb:
+  uri: mongodb://ecommerce:ecommerce_secret@localhost:27017
+  database: ecommerce_read
+  connect_timeout: 10s
+  max_pool_size: 100
+  min_pool_size: 10
+
+rabbitmq:
+  url: amqp://ecommerce:ecommerce_secret@localhost:5672/
+  exchange_name: ecommerce.events
+  exchange_type: topic
+  reconnect_delay: 5s
+  max_reconnects: 10
+  prefetch_count: 10
+
+redis:
+  host: localhost
+  port: 6379
+  password: ecommerce_secret
+  db: 0
+  pool_size: 10
+  read_timeout: 3s
+  write_timeout: 3s
+
+jwt:
+  secret: your-super-secret-key-change-in-production-please
+  access_token_ttl: 15m
+  refresh_token_ttl: 168h
+  issuer: ecommerce-platform
+
+tracing:
+  enabled: true
+  service_name: user-service
+  endpoint: localhost:4317
+  sample_rate: 1.0
+
+
